@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fbff" />
+  <title>الخدمات الذكية 1922</title>
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap");
+:root {
+  --bg: #fbfdff;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --primary: #235ee8;
+  --primary-dark: #0f172a;
+  --accent: #6067ee;
+  --success: #0ea58f;
+  --danger: #e64670;
+  --border: #e2e8f0;
+  --shadow: 0 20px 55px rgba(15, 23, 42, 0.10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(circle at top left, rgba(157, 114, 228, 0.18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(66, 103, 215, 0.18), transparent 32rem),
+    var(--bg);
+  color: var(--ink);
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: 0; }
+a { color: inherit; }
+
+.app-shell {
+  width: min(1120px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 18px 0 48px;
+}
+
+.hero-card,
+.search-card,
+.metric,
+.results-section,
+.tile,
+.result-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+}
+
+.hero-card { padding: 14px; overflow: hidden; }
+.top-bar { display: flex; gap: 14px; align-items: center; }
+.app-icon { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; box-shadow: 0 10px 26px rgba(16, 26, 88, 0.18); }
+.eyebrow { margin: 0 0 2px; color: var(--primary); font-weight: 800; }
+h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.1rem); line-height: 1.1; }
+#appSubtitle { margin: 8px 0 0; color: var(--muted); font-weight: 700; }
+.hero-banner { width: 100%; height: clamp(185px, 31vw, 310px); object-fit: cover; object-position: center center; border-radius: 28px; margin-top: 16px; background: transparent; padding: 0; display: block; }
+.hero-notice { margin: 14px 0 0; color: var(--muted); font-weight: 700; }
+.status-line { margin-top: 10px; padding: 10px 12px; border-radius: 18px; background: #f0f3ff; color: var(--primary-dark); font-weight: 800; }
+.status-line.warn { color: #9a5900; background: #fff7df; }
+.status-line.danger { color: #95163b; background: #fff0f5; }
+
+main { display: grid; gap: 16px; margin-top: 16px; }
+.search-card { padding: 16px; }
+.search-card label { display: block; font-weight: 900; margin-bottom: 8px; }
+.search-row { display: flex; gap: 10px; }
+.search-row input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  outline: none;
+  background: #fbfcff;
+  color: var(--ink);
+}
+.search-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(66, 103, 215, 0.12); }
+.search-row button,
+.primary-btn {
+  white-space: nowrap;
+  padding: 12px 18px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  font-weight: 900;
+}
+
+.metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.metric { padding: 16px; }
+.metric span, .metric small { display: block; color: var(--muted); font-weight: 700; }
+.metric strong { display: block; margin: 4px 0; font-size: 1.7rem; color: var(--primary-dark); }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 2px 10px; }
+h2 { margin: 0; font-size: 1.35rem; }
+.ghost { background: #eef2ff; color: var(--primary-dark); font-weight: 900; border-radius: 16px; padding: 10px 14px; }
+.actions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { padding: 18px; text-align: right; min-height: 128px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 22px 62px rgba(23, 32, 82, 0.14); }
+.tile-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 16px; background: #edf2ff; font-size: 1.45rem; margin-bottom: 12px; }
+.tile-title { display: block; font-weight: 950; font-size: 1.08rem; }
+.tile-sub { display: block; color: var(--muted); font-weight: 800; margin-top: 6px; font-size: 0.94rem; }
+
+.results-section { display:none; padding: 16px; }
+.results { display: grid; gap: 10px; }
+.result-card { padding: 14px; box-shadow: none; }
+.result-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.result-card p { margin: 0; color: var(--muted); white-space: pre-wrap; line-height: 1.75; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.badge { background: #eef2ff; color: var(--primary-dark); border-radius: 999px; padding: 5px 9px; font-size: 0.82rem; font-weight: 900; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.card-actions a, .card-actions button { text-decoration: none; color: #fff; background: var(--primary); border-radius: 14px; padding: 9px 12px; font-weight: 900; }
+.card-actions .success { background: var(--success); }
+.card-actions .danger { background: var(--danger); }
+.empty { padding: 18px; color: var(--muted); background: #f6f8ff; border-radius: 18px; font-weight: 800; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 14, 52, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 20;
+}
+.modal[hidden] { display: none; }
+.modal-panel {
+  width: min(880px, 100%);
+  max-height: min(760px, calc(100vh - 32px));
+  overflow: auto;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: 0 26px 92px rgba(7, 14, 52, 0.26);
+  position: relative;
+}
+.modal-close {
+  position: sticky;
+  top: 0;
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eef2ff;
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+}
+#modalTitle { margin: 0 0 14px; font-size: 1.35rem; }
+.form-grid { display: grid; gap: 10px; }
+.form-grid label { font-weight: 900; color: var(--primary-dark); }
+.form-grid input, .form-grid textarea, .form-grid select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  outline: none;
+}
+.form-grid textarea { min-height: 130px; resize: vertical; }
+.notice { padding: 12px; border-radius: 18px; background: #fff7df; color: #835000; font-weight: 800; line-height: 1.7; }
+
+@media (max-width: 980px) {
+  .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .app-shell { width: min(100% - 14px, 1120px); padding-top: 10px; }
+  .top-bar { align-items: flex-start; }
+  .search-row { flex-direction: row; }
+  .search-row input { min-width: 0; }
+  .search-row button { padding-inline: 16px; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .actions-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tile { min-height: 110px; }
+}
+
+.logo-fallback { width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#4267d7,#9d72e4);color:#fff;font-size:1.7rem;font-weight:950;box-shadow:0 10px 26px rgba(16,26,88,.18); }
+.hero-banner-text { width:100%; min-height: clamp(150px,29vw,280px); border-radius:24px; margin-top:16px; background:linear-gradient(135deg,rgba(66,103,215,.95),rgba(157,114,228,.95)); color:#fff; display:grid; place-items:center; text-align:center; padding:22px; }
+.hero-banner-text strong { display:block; font-size:clamp(1.5rem,4vw,3rem); }
+.hero-banner-text span { display:block; margin-top:8px; font-weight:800; opacity:.93; }
+body.senior-mode { font-size: 1.18rem; }
+body.senior-mode .result-card p, body.senior-mode .tile-sub { line-height: 2; }
+
+.splash-screen { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: linear-gradient(135deg,#2d65f0,#d72dd8); color: #fff; transition: opacity .45s ease, visibility .45s ease; }
+.splash-card { width:min(92vw,560px); text-align:center; padding:28px; border-radius:34px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); box-shadow:0 30px 90px rgba(0,0,0,.22); backdrop-filter: blur(12px); }
+.splash-card img { width:100%; border-radius:24px; display:block; box-shadow:0 20px 45px rgba(0,0,0,.18); }
+.splash-card h1 { margin:18px 0 4px; font-size:clamp(1.7rem,5vw,3rem); font-weight:950; }
+.splash-card p { margin:0; font-weight:800; opacity:.92; }
+.splash-screen.hide { opacity:0; visibility:hidden; pointer-events:none; }
+.web-push-bar { margin-top: 12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.web-push-btn { padding: 11px 15px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--accent)); color:#fff; font-weight:950; box-shadow:0 12px 30px rgba(66,103,215,.22); }
+.web-push-note { color: var(--muted); font-weight:800; font-size:.94rem; }
+.web-push-btn[hidden] { display:none; }
+
+
+/* v56 polish */
+.hero-card { backdrop-filter: blur(14px); }
+.search-card, .metric, .tile, .modal-panel { backdrop-filter: blur(12px); }
+.tile { border-color: rgba(66,103,215,.12); }
+.tile:active { transform: scale(.98); }
+.modal { backdrop-filter: blur(5px); }
+.modal-panel { animation: popIn .18s ease-out; }
+@keyframes popIn { from { opacity:0; transform: translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
+
+
+/* v56 readability + modal clarity */
+.eyebrow { font-weight: 950; color: var(--primary-dark); letter-spacing: 0; }
+.modal { padding: 10px; background: rgba(7, 14, 52, 0.58); }
+.modal-panel {
+  width: min(940px, calc(100vw - 18px));
+  max-height: min(88vh, 900px);
+  border-radius: 30px;
+  padding: 24px;
+  border: 1px solid rgba(66,103,215,.18);
+}
+#modalTitle {
+  font-size: clamp(1.55rem, 4.4vw, 2.1rem);
+  font-weight: 950;
+  color: var(--primary-dark);
+  line-height: 1.35;
+  margin: 0 0 18px;
+}
+.modal-close {
+  width: 46px;
+  height: 46px;
+  font-size: 1.8rem;
+  font-weight: 950;
+  box-shadow: 0 8px 22px rgba(16,26,88,.10);
+}
+.modal .result-card {
+  padding: 18px 18px 20px;
+  border: 1.5px solid rgba(66,103,215,.16);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  margin-bottom: 12px;
+}
+.modal .result-card h3 {
+  font-size: clamp(1.28rem, 3.9vw, 1.55rem);
+  font-weight: 950;
+  line-height: 1.55;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+.modal .result-card p {
+  font-size: clamp(1.1rem, 3.5vw, 1.28rem);
+  font-weight: 850;
+  line-height: 2.05;
+  color: #172052;
+}
+.modal .badge {
+  font-size: 1rem;
+  font-weight: 950;
+  padding: 7px 12px;
+  background: #eef2ff;
+}
+.modal .card-actions a, .modal .card-actions button {
+  font-size: 1.05rem;
+  font-weight: 950;
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+.modal .empty, .modal .notice {
+  font-size: 1.12rem;
+  font-weight: 900;
+  line-height: 1.9;
+}
+
+@media (max-width: 640px) {
+  .modal { align-items: start; padding: 8px; }
+  .modal-panel { max-height: calc(100vh - 16px); padding: 18px; border-radius: 24px; }
+  .modal .result-card { padding: 16px; border-radius: 20px; }
+  .modal .result-card p { line-height: 2.0; }
+}
+
+  
+
+/* v75 premium visual system - مطابق لتصميم الصورة الأخيرة */
+:root { --primary:#0b42d8; --accent:#6957ff; --primary-dark:#071b6e; --bg:#f5f7fc; }
+body { background: radial-gradient(circle at 15% 0%, rgba(47,104,255,.20), transparent 25rem), #f5f7fc; }
+.app-shell { width:min(980px, calc(100% - 18px)); padding-top: 8px; }
+.hero-card { padding:0; overflow: visible; border:0; box-shadow:none; background:transparent; }
+.top-bar { display:none !important; }
+.hero-banner { margin-top:0; width:100%; height:clamp(330px, 58vw, 560px); object-fit:cover; object-position:center top; border-radius:36px; box-shadow:0 24px 70px rgba(2,12,56,.18); }
+.hero-notice { display:none !important; }
+.status-line { margin:8px 12px 0; text-align:center; background:#eef3ff; color:#53607c; box-shadow:none; }
+.search-card { margin-top:-28px; position:relative; z-index:3; border-radius:28px; padding:12px; box-shadow:0 20px 45px rgba(8,30,90,.12); }
+.search-card label { display:none; }
+.search-row input { border-radius:22px; padding:16px 18px; font-weight:800; font-size:1rem; background:#fff; }
+.search-row button { border-radius:20px; min-width:78px; }
+.metrics-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.section-head h2 { font-size:1.45rem; color:var(--primary-dark); }
+.actions-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.tile { border-radius:26px; min-height:156px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff; box-shadow:0 18px 45px rgba(12,35,88,.09); }
+.tile-icon { margin:0 auto 12px; width:58px; height:58px; border-radius:22px; background:linear-gradient(135deg,#eef4ff,#f6ecff); }
+.tile-title { color:#071b6e; font-size:1.14rem; }
+.tile-sub { color:#4f5f83; font-weight:800; }
+.results-section { border-radius:28px; }
+.result-card { border-radius:22px; }
+.ghost { background:#eef3ff; color:#071b6e; }
+@media(max-width:640px){ .hero-banner{height:clamp(290px,58vw,420px); border-radius:0 0 34px 34px;} .app-shell{width:100%; padding-top:0;} main{padding:0 10px 18px;} .hero-card{border-radius:0;} .actions-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} .tile{min-height:130px; padding:12px 8px;} .tile-icon{width:50px;height:50px;} .tile-title{font-size:1rem;} .tile-sub{font-size:.82rem;} }
+
+
+
+/* v75 light premium adjustments */
+body { background: radial-gradient(circle at 12% 0%, rgba(35,94,232,.10), transparent 24rem), radial-gradient(circle at 100% 0%, rgba(96,103,238,.09), transparent 24rem), #f8fbff !important; }
+.hero-banner { height: clamp(190px, 30vw, 320px) !important; object-fit: contain !important; object-position: center center !important; background: #eef5ff !important; padding: 0 !important; border-radius: 30px !important; box-shadow: 0 18px 55px rgba(35,94,232,.12) !important; }
+@media(max-width:640px){ .hero-banner{height: clamp(190px, 51vw, 250px) !important; border-radius: 24px !important;} .app-shell{background:#f8fbff;} }
+.status-line { background:#eef5ff !important; color:#51627f !important; }
+.tile, .result-card, .modal-panel, .search-card, .metric { background:#ffffff !important; border-color:#e5edfb !important; }
+.modal-panel { border-radius: 28px !important; }
+.modal-actions, .dialog-actions { display:flex; gap:10px; }
+.modal button, .card-actions button, .card-actions a { min-height:44px; }
+
+/* v79 fixes: light background, consistent modal buttons, hero spacing */
+body { background:#f7fbff !important; }
+.app-shell { background:#f7fbff !important; }
+.hero-banner { height: clamp(175px, 28vw, 280px) !important; object-fit: contain !important; object-position:center center !important; background:#eef6ff !important; }
+.search-card { margin-top: 14px !important; }
+.work-top-line { margin-top:12px; padding:10px 12px; border-radius:18px; background:rgba(255,255,255,.16); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.work-top-line .pill { min-width:74px; text-align:center; padding:8px 12px; border-radius:999px; background:#fff; color:#123276; }
+.work-top-line .hours { flex:1; text-align:right; line-height:1.65; }
+.modal-footer-actions { display:flex; flex-direction:column; gap:10px; padding-top:14px; }
+.modal-footer-actions button { width:100%; min-height:52px; border-radius:18px; border:1px solid #d7e2f5; font-size:1rem; font-weight:900; cursor:pointer; }
+.modal-footer-actions .home-btn { background:#2362e8; color:#fff; }
+.modal-footer-actions .close-btn { background:#fff; color:#0f172a; }
+.modal .card-actions { display:grid !important; grid-template-columns:1fr 1fr; gap:10px; }
+.modal .card-actions a, .modal .card-actions button { min-height:48px !important; display:flex; align-items:center; justify-content:center; font-size:1rem; border-radius:18px !important; }
+
+
+/* v79 final fixes: clean full-width hero, visible footer buttons, top work hours */
+.hero-card{padding:0!important; overflow:visible!important; background:transparent!important; box-shadow:none!important;}
+.hero-banner{width:100%!important; height:clamp(205px,34vw,340px)!important; object-fit:cover!important; object-position:center center!important; border-radius:0 0 30px 30px!important; background:#edf6ff!important; padding:0!important; margin:0!important; display:block!important;}
+.search-card{margin:14px 14px 0!important;}
+.actions-grid{padding-left:14px!important; padding-right:14px!important;}
+.work-top-line{margin:12px 14px 10px!important; padding:10px 12px!important; border-radius:18px!important; background:#fff!important; color:#163064!important; border:1px solid #dfe9fb!important; box-shadow:0 8px 24px rgba(15,52,130,.08)!important;}
+.work-top-line .pill{background:#2362e8!important;color:#fff!important;min-width:78px!important;}
+.work-top-line .hours{color:#163064!important;font-weight:900!important;}
+.modal-footer-actions{position:sticky!important;bottom:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:12px!important;background:#fff!important;border-top:1px solid #e7eefb!important;z-index:5!important;}
+.modal-footer-actions button{width:100%!important;min-height:56px!important;border-radius:18px!important;font-size:1.05rem!important;font-weight:900!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;}
+.modal-footer-actions .home-btn{background:#2362e8!important;color:#fff!important;border:0!important;}
+.modal-footer-actions .close-btn{background:#fff!important;color:#101827!important;border:1px solid #d7e2f5!important;}
+@media(max-width:640px){.hero-banner{height:clamp(210px,54vw,300px)!important;border-radius:0 0 26px 26px!important}.modal-footer-actions button{min-height:54px!important;font-size:1rem!important}}
+
+</style>
+
+<style>
+/* v79: safe hero, no status-bar overlap, readable fixed modal footer buttons */
+.hero-banner{width:100%!important;height:clamp(178px,31vw,260px)!important;object-fit:fill!important;object-position:center top!important;border-radius:0 0 26px 26px!important;background:#f4f8ff!important;margin:0!important;padding:0!important;display:block!important;}
+@media(max-width:640px){.hero-banner{height:clamp(168px,48vw,220px)!important;border-radius:0 0 24px 24px!important}.app-shell{padding-top:10px!important;background:#f7fbff!important}}
+.modal-footer-actions{position:sticky!important;bottom:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:14px!important;background:#fff!important;border-top:1px solid #e8eef9!important;z-index:10!important;}
+.modal-footer-actions button{min-height:56px!important;height:56px!important;border-radius:20px!important;font-size:1rem!important;font-weight:900!important;line-height:1.2!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+
+
+/* v81 GitHub final: large official modal + working, readable footer buttons */
+:root { --web-modal-ink:#071b6e; --web-soft:#f6f9ff; }
+.modal {
+  padding: 10px !important;
+  background: rgba(6, 18, 55, 0.56) !important;
+  backdrop-filter: blur(7px) !important;
+  align-items: center !important;
+}
+.modal-panel {
+  width: min(1060px, calc(100vw - 16px)) !important;
+  max-height: calc(100dvh - 18px) !important;
+  overflow-y: auto !important;
+  border-radius: 30px !important;
+  padding: 18px 18px 0 !important;
+  border: 1.5px solid #dbe7fb !important;
+  background: #ffffff !important;
+  box-shadow: 0 30px 95px rgba(6, 18, 55, .28) !important;
+}
+#modalTitle {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 12 !important;
+  margin: 0 56px 14px 0 !important;
+  padding: 4px 0 12px !important;
+  background: linear-gradient(180deg,#fff 78%,rgba(255,255,255,.86)) !important;
+  font-size: clamp(1.65rem, 4.7vw, 2.25rem) !important;
+  font-weight: 950 !important;
+  color: var(--web-modal-ink) !important;
+  line-height: 1.35 !important;
+}
+.modal-close {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 13 !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  border-radius: 18px !important;
+  font-size: 2rem !important;
+  font-weight: 950 !important;
+  color: #0f172a !important;
+  background: #eef4ff !important;
+  border: 1px solid #dbe7fb !important;
+  box-shadow: 0 10px 24px rgba(11,66,216,.12) !important;
+}
+#modalBody { font-size: 1.2rem !important; }
+.modal .work-top-line {
+  font-size: clamp(1.05rem, 3.4vw, 1.25rem) !important;
+  padding: 14px !important;
+  border-radius: 22px !important;
+  margin: 0 0 16px !important;
+}
+.modal .result-card {
+  padding: 22px !important;
+  border-radius: 28px !important;
+  border: 1.6px solid #dce8fb !important;
+  background: linear-gradient(180deg,#ffffff,#fbfdff) !important;
+  box-shadow: 0 14px 36px rgba(13,43,95,.08) !important;
+  margin-bottom: 14px !important;
+}
+.modal .result-card h3 {
+  font-size: clamp(1.45rem, 4.5vw, 1.9rem) !important;
+  font-weight: 950 !important;
+  line-height: 1.5 !important;
+  color: var(--web-modal-ink) !important;
+  margin-bottom: 12px !important;
+}
+.modal .result-card p {
+  font-size: clamp(1.18rem, 3.9vw, 1.42rem) !important;
+  line-height: 2.05 !important;
+  font-weight: 850 !important;
+  color: #243452 !important;
+  text-align: right !important;
+}
+.modal .badge {
+  font-size: clamp(1rem, 3.3vw, 1.16rem) !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  font-weight: 950 !important;
+}
+.modal .card-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+.modal .card-actions a, .modal .card-actions button {
+  min-height: 58px !important;
+  border-radius: 20px !important;
+  font-size: clamp(1.08rem, 3.8vw, 1.24rem) !important;
+  font-weight: 950 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 12px 14px !important;
+}
+.modal-footer-actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 20 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  padding: 16px 4px 18px !important;
+  margin-top: 14px !important;
+  background: linear-gradient(180deg,rgba(255,255,255,.80),#fff 34%) !important;
+  border-top: 1px solid #e6eefb !important;
+}
+.modal-footer-actions button {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 66px !important;
+  min-height: 66px !important;
+  border-radius: 22px !important;
+  font-size: clamp(1.2rem, 4vw, 1.42rem) !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+  padding: 12px 10px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 12px 30px rgba(15,52,130,.10) !important;
+}
+.modal-footer-actions .home-btn { background: linear-gradient(135deg,#0b5df5,#654dff) !important; color:#fff !important; border:0 !important; }
+.modal-footer-actions .close-btn { background:#fff !important; color:#0f172a !important; border:1.4px solid #cfdcf2 !important; }
+.empty, .notice { font-size: 1.18rem !important; line-height: 1.9 !important; }
+@media (max-width: 640px) {
+  .modal { padding: 6px !important; align-items: stretch !important; }
+  .modal-panel { width: calc(100vw - 12px) !important; max-height: calc(100dvh - 12px) !important; border-radius: 24px !important; padding: 14px 12px 0 !important; }
+  #modalTitle { margin-right: 58px !important; font-size: 1.62rem !important; }
+  .modal .result-card { padding: 18px 16px !important; }
+  .modal .result-card p { font-size: 1.14rem !important; line-height: 2.0 !important; }
+  .modal-footer-actions { gap: 10px !important; padding: 14px 0 16px !important; }
+  .modal-footer-actions button { height: 62px !important; min-height: 62px !important; font-size: 1.16rem !important; border-radius: 20px !important; }
+  .actions-grid .tile-title { font-size: 1.05rem !important; }
+  .actions-grid .tile-sub { font-size: .9rem !important; }
+}
+
+</style>
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen" aria-label="جاري تحميل الخدمات الذكية 1922">
+    <div class="splash-card">
+      <img src="hero_v80.png" alt="الخدمات الذكية 1922" />
+      <h1>الخدمات الذكية 1922</h1>
+      <p>استفسارات وخدمات الناخبين</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="hero-card">
+      <div class="top-bar">
+        <div class="logo-fallback">1922</div>
+        <div>
+          <p class="eyebrow">استفسار المفوضية</p>
+          <h1 id="appTitle">الخدمات الذكية 1922</h1>
+          <p id="appSubtitle">استفسارات المفوضية وخدمات الناخبين</p>
+        </div>
+      </div>
+      <img id="heroBanner" class="hero-banner" src="hero_v80.png" alt="الخدمات الذكية 1922" loading="eager" />
+      <p id="heroNotice" class="hero-notice">إجابات سريعة وخدمات للناخبين في مكان واحد.</p>
+      <div id="homeWorkLine" class="work-top-line"></div>
+      <div id="statusLine" class="status-line">جاري التحميل...</div>
+      <div class="web-push-bar"><button id="webPushBtn" class="web-push-btn" type="button" hidden>🔔 تفعيل إشعارات الموقع</button><span id="webPushNote" class="web-push-note"></span></div>
+    </header>
+
+    <main>
+      <section class="search-card">
+        <label for="searchInput">بحث سريع</label>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="اكتب اسم مركز، منطقة، خدمة، أو سؤال..." autocomplete="off" />
+          <button id="searchBtn" type="button">بحث</button>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="ملخص سريع">
+        <article class="metric"><span>المراكز</span><strong id="centerCount">0</strong><small>إجمالي المراكز المعتمدة</small></article>
+        <article class="metric"><span>آخر تحديث</span><strong id="lastUpdate">—</strong><small>آخر مزامنة محفوظة</small></article>
+        <article class="metric"><span>الإصدار</span><strong id="appVersionBox">v79</strong><small>نسخة الموقع</small></article>
+        <article class="metric"><span>الدوام</span><strong id="workStatusBox">—</strong><small id="workHoursBox">حسب البيانات</small></article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>الخدمات</h2>
+          <button id="refreshBtn" type="button" class="ghost">تحديث</button>
+        </div>
+        <div id="actionsGrid" class="actions-grid"></div>
+      </section>
+
+      <section id="resultsSection" class="results-section">
+        <div class="section-head">
+          <h2 id="resultsTitle">الرئيسية</h2>
+          <button id="clearBtn" type="button" class="ghost">الرئيسية</button>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js"></script>
+  <script>
+  window.BASRA_1922_CONFIG = {
+    apiBaseUrl: "https://script.google.com/macros/s/AKfycbyx97bYs0OpEBbhn5Cpy8cApfT10Y0xLL-ExcfcSWBCOAtg1pewNnV9WtlGuk6Q36kG/exec",
+    apiToken: "basra_1922_suggestions_2026",
+    appVersion: "Web v81 Premium Web",
+    usageSource: "GitHub Pages",
+    firebaseWebConfig: {"apiKey": "AIzaSyAEoQCZ73tASukfOA1F4caXvbGRaoUzGws", "authDomain": "basra-1922.firebaseapp.com", "projectId": "basra-1922", "storageBucket": "basra-1922.firebasestorage.app", "messagingSenderId": "1040606051483", "appId": "1:1040606051483:web:cfef0ea6e7e66c4122da3e", "measurementId": "G-61TTRJ7T9Q"},
+    firebaseVapidKey: "BFXbGCmgaPLcki4H_WxCTukjS2aAAQpYv25u0i02RU_EeslgMOK0svHH0ECTZEuM5N38Bf41WfB3mTc0O2aJNjw"
+  };
+  </script>
+  <script>
+(() => {
+  'use strict';
+
+  const cfg = window.BASRA_1922_CONFIG || {};
+  const API = String(cfg.apiBaseUrl || '').trim();
+  const TOKEN = String(cfg.apiToken || '').trim();
+  const VERSION = String(cfg.appVersion || 'Web v81 Premium Web');
+  const SOURCE = String(cfg.usageSource || 'Web');
+
+  const state = {
+    config: {},
+    buttons: [],
+    admin: {},
+    rows: [],
+    centers: [],
+    faqs: [],
+    transactions: [],
+    notifications: [],
+    loadedAt: '',
+    currentModal: ''
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    appTitle: $('appTitle'), appSubtitle: $('appSubtitle'), heroNotice: $('heroNotice'), heroBanner: $('heroBanner'), statusLine: $('statusLine'),
+    centerCount: $('centerCount'), lastUpdate: $('lastUpdate'), appVersionBox: $('appVersionBox'), workStatusBox: $('workStatusBox'), workHoursBox: $('workHoursBox'), homeWorkLine: $('homeWorkLine'), actionsGrid: $('actionsGrid'), resultsTitle: $('resultsTitle'), results: $('results'), resultsSection: $('resultsSection'),
+    searchInput: $('searchInput'), searchBtn: $('searchBtn'), refreshBtn: $('refreshBtn'), clearBtn: $('clearBtn'),
+    modal: $('modal'), modalTitle: $('modalTitle'), modalBody: $('modalBody'), modalClose: $('modalClose'), webPushBtn: $('webPushBtn'), webPushNote: $('webPushNote')
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', () => setTimeout(hideSplashV66, 850));
+  function hideSplashV66() { const s = document.getElementById('splashScreen'); if (s) s.classList.add('hide'); }
+
+  function init() {
+    bindUi();
+    renderActions(defaultButtons());
+    showHome();
+    setStatus('جاري التحميل...');
+    loadAll();
+    logUsage('web_open', location.pathname + location.search);
+    initWebPushUi();
+    startAutoRefreshV69();
+  }
+
+  function bindUi() {
+    els.searchBtn.addEventListener('click', () => showSearchResults(els.searchInput.value));
+    els.searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') showSearchResults(els.searchInput.value);
+    });
+    els.refreshBtn.addEventListener('click', () => loadAll(true));
+    els.clearBtn.addEventListener('click', showHome);
+    els.modalClose.addEventListener('click', closeModal);
+    els.modal.addEventListener('click', (e) => { if (e.target === els.modal) closeModal(); });
+    // v81: activate modal footer buttons without inline global handlers
+    els.modalBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-modal-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-modal-action');
+      if (action === 'home') { closeModal(); showHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      if (action === 'close') closeModal();
+    });
+    if (els.webPushBtn) els.webPushBtn.addEventListener('click', () => registerWebPushToken(true));
+  }
+
+  async function loadAll(manual = false, background = false) {
+    setTimeout(hideSplashV66, 1200);
+    if (!background) setStatus('جاري التحميل...');
+    try {
+      let dataRes = await apiRead('web_data');
+      if (!dataRes || dataRes.ok === false) throw new Error(dataRes && (dataRes.error || dataRes.message) ? (dataRes.error || dataRes.message) : 'web_data failed');
+      state.config = dataRes.config || {};
+      const appEnabledValue = first(dataRes.app_enabled, dataRes.enabled, dataRes.app_status, state.config.app_enabled, state.config.enabled, state.config.app_status, 'TRUE');
+      const appMaintenanceValue = first(dataRes.maintenance, dataRes.app_disabled, dataRes.disabled, dataRes.stop_app, state.config.maintenance, state.config.app_disabled, state.config.disabled, state.config.stop_app, 'FALSE');
+      state.buttons = normalizeButtons(dataRes.buttons || []);
+      state.admin = dataRes.admin || {};
+      applyConfig(dataRes);
+
+      if (isMaintenanceMode(dataRes)) {
+        const stopMsg = dataRes.maintenance_message || state.config.maintenance_message || state.config.message || 'الموقع متوقف مؤقتاً للصيانة.';
+        setStatus(stopMsg, 'danger');
+        renderActions([]);
+        renderCards([{ title: 'صيانة', text: stopMsg }], 'تنبيه');
+        return;
+      }
+
+      let rows = normalizeRows(dataRes);
+      applyRows(rows, dataRes && dataRes.updated_at);
+      renderActions(useSheetButtons() && state.buttons.length ? state.buttons : defaultButtons());
+      if (state.currentModal === 'transactions' && els.modal && !els.modal.hidden) showTransactions();
+      else if (!background && (!els.modal || els.modal.hidden)) showHome();
+      setStatus(manual ? 'تم تحديث البيانات' : (background ? 'تم تحديث البيانات' : 'جاهز'));
+    } catch (err) {
+      console.warn('لم يكتمل التحديث', err);
+      if (!background) {
+        if (state.rows && state.rows.length) {
+          setStatus('تعذر التحديث، بقيت آخر بيانات محفوظة.', 'warn');
+        } else {
+          setStatus('تعذر التحديث، تحقق من الإنترنت وحاول مرة ثانية.', 'warn');
+          renderActions(defaultButtons());
+        }
+      }
+    }
+  }
+
+  function startAutoRefreshV69() {
+    if (window.__basraAutoRefreshV69) clearInterval(window.__basraAutoRefreshV69);
+    window.__basraAutoRefreshV69 = setInterval(() => {
+      if (document.visibilityState === 'visible') loadAll(false, true);
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadAll(false, true);
+    });
+  }
+
+  function applyConfig(res) {
+    const c = state.config || {};
+    const title = sanitizeUiText(first(c.app_title, c.office_title, c.hero_title, 'الخدمات الذكية 1922'));
+    els.appTitle.textContent = title;
+    document.title = title;
+    els.appSubtitle.textContent = sanitizeUiText(first(c.app_goal, c.hero_subtitle, 'استفسارات المفوضية وخدمات الناخبين'));
+    els.heroNotice.textContent = sanitizeUiText(first(c.hero_note, c.hero_notice, 'إجابات سريعة وخدمات للناخبين في مكان واحد.'));
+    const heroUrl = first(c.hero_banner_url, c.hero_image_url, c.banner_url, '');
+    if (heroUrl && els.heroBanner) els.heroBanner.src = heroUrl;
+    state.loadedAt = first(res && res.updated_at, c.updated_at, new Date().toLocaleString('ar-IQ'));
+    els.lastUpdate.textContent = state.loadedAt || 'مباشر';
+    if (els.appVersionBox) els.appVersionBox.textContent = VERSION.replace('Web ', '');
+    const workStart = first(c.work_start, c.workStart, '08:30');
+    const workEnd = first(c.work_end, c.workEnd, '15:00');
+    const workDays = first(c.work_days_text, c.workDaysText, 'الأحد إلى الخميس');
+    const openText = computeWorkStatus(workStart, workEnd, workDays);
+    if (els.workStatusBox) els.workStatusBox.textContent = openText.status;
+    if (els.workHoursBox) els.workHoursBox.textContent = `${workDays} ${formatClock(workStart)} - ${formatClock(workEnd)}`;
+    if (els.homeWorkLine) els.homeWorkLine.innerHTML = `<span class="pill">${escapeHtml(openText.status)}</span><span class="hours">${escapeHtml(workDays)} ${escapeHtml(formatClock(workStart))} - ${escapeHtml(formatClock(workEnd))}<br>${escapeHtml(openText.details || '')}</span>`;
+  }
+
+  function applyRows(rows) {
+    state.rows = rows.filter(r => isActive(r.active) && !isConfigRow(r) && !isHolidayRow(r));
+    const rawCenters = state.rows.filter(isAppCenterRow);
+    state.centers = dedupeCenters(rawCenters);
+    state.notifications = state.rows.filter(r => !isAppCenterRow(r) && isNotificationRow(r));
+    state.transactions = state.rows.filter(r => !isAppCenterRow(r) && isTransactionRow(r));
+    state.faqs = state.rows.filter(r => !isAppCenterRow(r) && !isNotificationRow(r) && !isTransactionRow(r) && r.question && r.answer);
+    els.centerCount.textContent = String(state.centers.length);
+  }
+
+  function dedupeCenters(list) {
+    const seen = new Set();
+    return list.filter(r => {
+      const no = first(r.center_no, extractCenterNo(r.question), '');
+      const key = no ? ('no:' + no) : normalizeText([r.question, r.area, r.map_url].filter(Boolean).join('|'));
+      if (!key) return false;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function extractCenterNo(text) {
+    const m = String(text || '').match(/(1\d{3}|2\d{3}|3\d{3}|4\d{3})/);
+    return m ? m[1] : '';
+  }
+
+  async function apiRead(action, params = {}) {
+    const query = new URLSearchParams({ action, token: TOKEN, t: String(Date.now()), ...params });
+    const url = `${API}?${query}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 18000);
+    try {
+      const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow', signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      return JSON.parse(text);
+    } catch (fetchErr) {
+      clearTimeout(timer);
+      const fallbackAction = action === 'data' ? 'web_data' : action;
+      return jsonp(fallbackAction, params);
+    }
+  }
+
+  function jsonp(action, params = {}) {
+    return new Promise((resolve, reject) => {
+      if (!API || !TOKEN) return reject(new Error('API config missing'));
+      const cbName = `__basra1922_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      const script = document.createElement('script');
+      const query = new URLSearchParams({ action, token: TOKEN, callback: cbName, t: String(Date.now()), ...params });
+      const timer = setTimeout(() => cleanup(new Error('انتهت مهلة الاتصال')), 18000);
+      window[cbName] = (payload) => cleanup(null, payload);
+      script.onerror = () => cleanup(new Error('فشل تحميل JSONP'));
+      script.src = `${API}?${query}`;
+      document.head.appendChild(script);
+      function cleanup(err, payload) {
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+        err ? reject(err) : resolve(payload);
+      }
+    });
+  }
+
+  function logUsage(event, details = '') {
+    if (!API || !TOKEN) return;
+    const params = new URLSearchParams({
+      action: 'usage', token: TOKEN, event, details: String(details).slice(0, 900), install_id: installId(),
+      appVersion: VERSION, deviceInfo: navigator.userAgent.slice(0, 900), source: SOURCE, t: String(Date.now())
+    });
+    const url = `${API}?${params}`;
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+        return;
+      }
+    } catch (_) {}
+    try { new Image().src = url; } catch (_) {}
+  }
+
+  async function sendWebAction(action, params = {}) {
+    const enriched = { ...params, install_id: installId(), appVersion: VERSION, deviceInfo: navigator.userAgent.slice(0, 900), source: SOURCE };
+    return apiRead(action, enriched);
+  }
+
+  function installId() {
+    const key = 'basra_1922_web_install_id';
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = 'WEB-' + cryptoRandom();
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  function cryptoRandom() {
+    try {
+      const arr = new Uint32Array(4);
+      crypto.getRandomValues(arr);
+      return Array.from(arr).map(n => n.toString(16)).join('-');
+    } catch (_) {
+      return Math.random().toString(36).slice(2) + '-' + Date.now();
+    }
+  }
+
+  function normalizeRows(data) {
+    if (!data) return [];
+    const rows = [];
+    const seen = new Set();
+    const add = (obj, sheetName = '') => {
+      const r = normalizeRow(obj, sheetName);
+      const key = [r.menu, r.button, r.question, r.answer].join('|');
+      if (seen.has(key)) return;
+      seen.add(key);
+      rows.push(r);
+    };
+    if (Array.isArray(data.rows)) data.rows.forEach(obj => add(obj));
+    if (Array.isArray(data.centers)) data.centers.forEach(obj => add(obj, 'centers'));
+    if (Array.isArray(data.transactions)) data.transactions.forEach(obj => add(obj, 'transactions'));
+    if (Array.isArray(data.notifications)) data.notifications.forEach(obj => add(obj, 'notifications'));
+    if (!rows.length && data.sheets && typeof data.sheets === 'object') {
+      Object.entries(data.sheets).forEach(([sheetName, list]) => {
+        if (!Array.isArray(list)) return;
+        list.forEach(obj => add(obj, sheetName));
+      });
+    }
+    return rows;
+  }
+
+  function normalizeRow(obj, sheetName = '') {
+    const centerNo = get(obj, ['center_no', 'center_number', 'رقم المركز', 'رقم مركز التسجيل', 'الرقم']);
+    let question = get(obj, ['question', 'السؤال', 'center_name', 'اسم المركز', 'اسم مركز التسجيل', 'المركز', 'center', 'title', 'العنوان', 'name', 'الاسم']);
+    if (centerNo && question && !question.includes(centerNo)) question = `${centerNo} - ${question}`;
+    if (centerNo && !question) question = `مركز رقم ${centerNo}`;
+    return {
+      menu: get(obj, ['menu', 'القائمة']) || inferMenu(sheetName),
+      button: get(obj, ['button', 'زر']) || sheetName,
+      question,
+      answer: get(obj, ['answer', 'الجواب', 'الإجابة', 'address', 'العنوان', 'الموقع', 'تفاصيل', 'details', 'message', 'الرسالة']),
+      area: get(obj, ['area', 'المنطقة', 'منطقة', 'القضاء', 'الناحية']),
+      category: get(obj, ['category', 'التصنيف', 'نوع الخدمة', 'type', 'النوع']),
+      keywords: get(obj, ['keywords', 'كلمات مفتاحية']),
+      active: get(obj, ['active', 'فعال', 'visible', 'اظهار', 'إظهار']) || 'yes',
+      map_url: get(obj, ['map_url', 'map', 'رابط الخريطة', 'رابط Google Maps', 'رابط الموقع', 'الموقع على الخريطة', 'google_map', 'خرائط', 'gps', 'GPS']),
+      phone: get(obj, ['phone', 'center_phone', 'رقم الهاتف', 'هاتف المركز', 'رقم هاتف مركز التسجيل', 'رقم الموبايل', 'mobile', 'موبايل']),
+      lat: toNumber(get(obj, ['lat', 'latitude', 'خط العرض'])),
+      lng: toNumber(get(obj, ['lng', 'lon', 'long', 'longitude', 'خط الطول'])),
+      documents: get(obj, ['documents', 'المستمسكات']),
+      eligibility: get(obj, ['eligibility', 'الشروط']),
+      duration: get(obj, ['duration', 'المدة']),
+      notes: get(obj, ['notes', 'ملاحظات']),
+      date: get(obj, ['date', 'التاريخ']),
+      priority: get(obj, ['priority', 'الأولوية']),
+      center_no: centerNo
+    };
+  }
+
+  function normalizeButtons(buttons) {
+    return buttons.map((b, i) => ({
+      key: first(b.key, b.button_key, `button_${i}`),
+      title: first(b.title, b.button_title, 'زر'),
+      subtitle: first(b.subtitle, b.button_subtitle, ''),
+      icon: first(b.icon, b.button_icon, '•'),
+      enabled: !isFalse(first(b.enabled, b.active, b.visible, 'true')),
+      sort: parseInt(first(b.sort_order, b.order, String(i + 1)), 10) || 999,
+      target: first(b.target, b.action, b.type, 'custom'),
+      value: first(b.value, ''),
+      details: first(b.details, b.data_body, b.answer, ''),
+      dataTitle: first(b.data_title, b.title, ''),
+      url: first(b.url, b.link, ''),
+      phone: first(b.phone, ''),
+      sheetName: first(b.sheet_name, b.sheet, b.value, ''),
+      query: first(b.query, b.keywords, b.title, '')
+    })).filter(b => b.enabled && b.title).sort((a, b) => a.sort - b.sort);
+  }
+
+  function defaultButtons() {
+    return [
+      { title: 'خدمات عامة', subtitle: 'كل الخدمات', icon: '📁', target: 'transactions' },
+      { title: 'مراكز التسجيل', subtitle: 'قائمة المراكز', icon: '📍', target: 'centers' },
+      { title: 'أقرب مركز إليك', subtitle: 'حسب موقعك', icon: '📡', target: 'nearest' },
+      { title: 'استفسارات', subtitle: 'إجابة سريعة', icon: '❓', target: 'assistant' },
+      { title: 'أوقات الدوام', subtitle: 'المواعيد الرسمية', icon: '🕘', target: 'hours' },
+      { title: 'الإشعارات', subtitle: 'آخر التنبيهات', icon: '🔔', target: 'notifications' },
+      { title: 'إشعارات الموقع', subtitle: 'تفعيل التنبيهات', icon: '🔔', target: 'web_push' },
+      { title: 'متابعة الطلب', subtitle: 'برقم المتابعة', icon: '📄', target: 'tracking' },
+      { title: 'اقتراح أو شكوى', subtitle: 'إرسال ومتابعة', icon: '✍️', target: 'suggestion' },
+      { title: 'تقييم الخدمة', subtitle: 'قيّم تجربتك', icon: '⭐', target: 'rating' },
+      { title: 'حول الخدمة', subtitle: 'معلومات مختصرة', icon: 'ℹ️', target: 'about' }
+    ];
+  }
+
+  function renderActions(buttons) {
+    els.actionsGrid.innerHTML = '';
+    buttons.forEach(btn => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'tile';
+      tile.innerHTML = `<span class="tile-icon">${escapeHtml(btn.icon || '•')}</span><span class="tile-title">${escapeHtml(btn.title)}</span><span class="tile-sub">${escapeHtml(btn.subtitle || '')}</span>`;
+      tile.addEventListener('click', () => handleButton(btn));
+      els.actionsGrid.appendChild(tile);
+    });
+  }
+
+  function showCardsModal(cards, title) {
+    openModal(title || 'النتائج', workTopLineHtml() + cardsHtml(cards) + modalFooterActionsHtml());
+  }
+
+  function workTopLineHtml() {
+    const c = state.config || {};
+    const workStart = first(c.work_start, c.workStart, '08:30');
+    const workEnd = first(c.work_end, c.workEnd, '15:00');
+    const workDays = first(c.work_days_text, c.workDaysText, c.work_days, 'الأحد إلى الخميس');
+    const openText = computeWorkStatus(workStart, workEnd, workDays);
+    return `<div class="work-top-line"><span class="pill">${escapeHtml(openText.status)}</span><span class="hours">${escapeHtml(openText.details || '')}<br>${escapeHtml(workDays)} ${escapeHtml(formatClock(workStart))} - ${escapeHtml(formatClock(workEnd))}</span></div>`;
+  }
+
+  function modalFooterActionsHtml() {
+    return `<div class="modal-footer-actions" role="group" aria-label="أزرار النافذة"><button class="home-btn" type="button" data-modal-action="home">القائمة الرئيسية</button><button class="close-btn" type="button" data-modal-action="close">إغلاق</button></div>`;
+  }
+
+  function cardsHtml(cards) {
+    if (!cards || !cards.length) return '<div class="empty">لا توجد بيانات حالياً.</div>';
+    return cards.map(card => {
+      const badges = (card.badges || []).filter(Boolean).map(b => `<span class="badge">${escapeHtml(b)}</span>`).join('');
+      const actions = (card.actions || []).filter(Boolean).map(a => `<a class="${escapeHtml(a.cls || '')}" href="${escapeAttr(a.href)}" target="_blank" rel="noopener">${escapeHtml(a.label)}</a>`).join('');
+      return `<article class="result-card"><h3>${escapeHtml(card.title || 'بدون عنوان')}</h3>${badges ? `<div class="badges">${badges}</div>` : ''}<p>${escapeHtml(card.text || 'لا توجد تفاصيل.')}</p>${actions ? `<div class="card-actions">${actions}</div>` : ''}</article>`;
+    }).join('');
+  }
+
+  function handleButton(btn) {
+    const target = normalizeText(btn.target || 'custom');
+    logUsage('button_click', `${btn.title} | ${btn.target}`);
+    if (['centers', 'registration_centers', 'مراكز', 'مراكز التسجيل'].includes(target)) return showCenters();
+    if (['nearest', 'nearest_center', 'nearest_centers', 'اقرب', 'أقرب'].map(normalizeText).includes(target)) return nearestCenters();
+    if (['transactions', 'general_services', 'services', 'guide', 'خدمات', 'دليل'].includes(target)) return showTransactions();
+    if (['assistant', 'faq', 'استفسارات', 'اسئلة', 'أسئلة'].map(normalizeText).includes(target)) return showAssistant();
+    if (['hours', 'دوام', 'اوقات الدوام', 'أوقات الدوام'].map(normalizeText).includes(target)) return showWorkHours();
+    if (['notifications', 'alerts', 'اشعارات', 'إشعارات', 'تنبيهات'].map(normalizeText).includes(target)) return showNotifications();
+    if (['web_push', 'push', 'اشعارات الموقع', 'إشعارات الموقع'].map(normalizeText).includes(target)) return registerWebPushToken(true);
+    if (['tracking', 'track', 'متابعة'].map(normalizeText).includes(target)) return showTracking();
+    if (['suggestion', 'suggestions', 'شكوى', 'اقتراح'].map(normalizeText).includes(target)) return showSuggestion();
+    if (['rating', 'تقييم'].map(normalizeText).includes(target)) return showRating();
+    if (['share', 'share_app', 'مشاركة'].map(normalizeText).includes(target)) return shareSite();
+    if (['dashboard', 'stats', 'احصائيات', 'إحصائيات'].map(normalizeText).includes(target)) return showDashboardStats();
+    if (['admin', 'admin_panel', 'manager', 'لوحه المدير', 'لوحة المدير', 'مدير'].map(normalizeText).includes(target)) return showAdminPanel();
+    if (['senior', 'senior_mode', 'كبار السن', 'وضع كبار السن'].map(normalizeText).includes(target)) return toggleSeniorMode();
+    if (['about', 'about_privacy', 'privacy', 'حول'].map(normalizeText).includes(target)) return showAbout();
+    if (['url', 'link', 'رابط'].map(normalizeText).includes(target) && btn.url) return openExternal(btn.url);
+    if (['phone', 'call', 'اتصال'].map(normalizeText).includes(target) && btn.phone) return openExternal(`tel:${encodeURIComponent(btn.phone)}`);
+    if (['search', 'بحث'].map(normalizeText).includes(target)) return showSearchResults(btn.query || btn.title);
+    return showCustom(btn);
+  }
+
+  function showHome() {
+    if (els.resultsSection) els.resultsSection.style.display = 'none';
+    els.results.innerHTML = '';
+    els.resultsTitle.textContent = 'الرئيسية';
+  }
+
+  function showCenters(list = state.centers, title = 'مراكز التسجيل') {
+    showCardsModal(list.map(centerCard), title);
+  }
+
+  function showTransactions() {
+    state.currentModal = 'transactions';
+    const list = state.transactions.length ? state.transactions : state.rows.filter(r => !isAppCenterRow(r) && (r.documents || r.duration || r.eligibility));
+    const refreshCard = { title: 'تحديث خدمات عامة', text: 'اضغط زر تحديث أعلى الصفحة أو انتظر التحديث التلقائي كل 15 ثانية.' };
+    if (!list.length) {
+      showCardsModal([refreshCard], 'خدمات عامة');
+      return;
+    }
+    showCardsModal(list.map(serviceCard), 'خدمات عامة');
+  }
+
+  function serviceCard(r) {
+    const details = joinText([r.answer, r.documents, r.eligibility, r.duration, r.notes]);
+    return {
+      title: r.question || r.button || 'خدمة',
+      text: details || 'لم تتم إضافة معلومات لهذه الخدمة بعد.',
+      badges: [r.category].filter(Boolean)
+    };
+  }
+
+  function showAssistant() {
+    const list = state.faqs.length ? state.faqs : state.rows.filter(r => r.question && r.answer).slice(0, 60);
+    showCardsModal(list.map(r => ({ title: r.question || 'سؤال', text: r.answer || r.notes || 'لا توجد تفاصيل.', badges: [r.category, r.menu].filter(Boolean) })), 'الاستفسارات');
+  }
+
+  function showNotifications() {
+    showCardsModal(state.notifications.map(r => ({ title: r.question || 'إشعار', text: joinText([r.answer, r.date, r.notes]), badges: [r.priority, r.category].filter(Boolean) })), 'الإشعارات');
+  }
+
+  function showWorkHours() {
+    const cards = workHourCards();
+    showCardsModal(cards, 'أوقات الدوام');
+  }
+
+  function workHourCards() {
+    const candidates = state.rows.filter(r => {
+      const blob = normalizeText([r.menu, r.button, r.category, r.question, r.answer].join(' '));
+      return blob.includes('دوام') || blob.includes('اوقات') || blob.includes('ساعات العمل') || blob.includes('اوقات العمل');
+    });
+    if (candidates.length) return candidates.slice(0, 20).map(r => ({ title: r.question || r.button || 'أوقات الدوام', text: joinText([r.answer, r.notes, r.date]), badges: [r.category, r.menu].filter(Boolean) }));
+    const c = state.config || {};
+    const lines = [
+      c.work_hours && `الدوام الرسمي: ${c.work_hours}`,
+      c.office_hours && `أوقات المكتب: ${c.office_hours}`,
+      c.weekdays_hours && `أيام الدوام: ${c.weekdays_hours}`,
+      c.weekend_hours && `العطلة: ${c.weekend_hours}`,
+      c.work_hours_note && c.work_hours_note
+    ].filter(Boolean);
+    return [{ title: 'أوقات الدوام الرسمية', text: lines.length ? lines.join('\n') : 'يرجى مراجعة الإدارة لإضافة أوقات الدوام الرسمية بالتفصيل.' }];
+  }
+
+  function showSearchResults(q) {
+    const query = normalizeText(q || '');
+    if (!query) return setStatus('اكتب كلمة للبحث أولاً.', 'warn');
+    const results = state.rows.filter(r => normalizeText(Object.values(r).join(' ')).includes(query)).slice(0, 80);
+    logUsage('search', q);
+    showCardsModal(results.map(r => isAppCenterRow(r) ? centerCard(r) : ({ title: r.question || r.button || r.menu || 'نتيجة', text: joinText([r.answer, r.area, r.notes]), badges: [r.menu, r.category].filter(Boolean) })), `نتائج البحث: ${q}`);
+  }
+
+  function nearestCenters() {
+    logUsage('nearest_centers');
+    if (!navigator.geolocation) {
+      showCardsModal([{ title: 'الموقع غير مدعوم', text: 'المتصفح لا يدعم تحديد الموقع.' }], 'أقرب مركز إليك');
+      return;
+    }
+    setStatus('يرجى الموافقة على تحديد الموقع لحساب أقرب 5 مراكز...');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const ranked = state.centers
+        .filter(c => typeof c.lat === 'number' && typeof c.lng === 'number')
+        .map(c => ({ ...c, distanceKm: distanceKm(lat, lng, c.lat, c.lng) }))
+        .sort((a, b) => a.distanceKm - b.distanceKm)
+        .slice(0, 5);
+      if (!ranked.length) {
+        showCardsModal([{ title: 'لا توجد إحداثيات', text: 'لا توجد إحداثيات مضافة حالياً لبعض المراكز.' }], 'أقرب مركز إليك');
+      } else {
+        showCenters(ranked, 'أقرب 5 مراكز إليك');
+      }
+      setStatus('تم حساب أقرب المراكز.');
+    }, () => {
+      setStatus('لم يتم السماح بالموقع.', 'warn');
+      showCardsModal([{ title: 'لم يتم تحديد الموقع', text: 'فعّل إذن الموقع من المتصفح ثم جرّب مرة ثانية.' }], 'أقرب مركز إليك');
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 });
+  }
+
+  function centerCard(r) {
+    const map = mapUrl(r);
+    return {
+      title: r.question || r.button || 'مركز تسجيل',
+      text: joinText([r.answer, r.area && `المنطقة: ${r.area}`, r.phone && `الهاتف: ${r.phone}`, r.distanceKm !== undefined && `المسافة التقريبية: ${r.distanceKm.toFixed(2)} كم`, r.notes]),
+      badges: [r.area, r.category].filter(Boolean),
+      actions: [
+        map && { label: 'فتح الخريطة', href: map },
+        r.phone && { label: 'اتصال', href: `tel:${encodeURIComponent(r.phone)}`, cls: 'success' }
+      ].filter(Boolean)
+    };
+  }
+
+  function showSuggestion() {
+    logUsage('open_suggestion_form');
+    openModal('اقتراح أو شكوى', `
+      <form id="suggestionForm" class="form-grid">
+        <label>نوع الرسالة</label>
+        <select name="category"><option>اقتراح</option><option>شكوى</option><option>تصحيح بيانات مركز</option><option>مشكلة في الرابط</option><option>استفسار عام</option></select>
+        <label>الاسم - اختياري</label>
+        <input name="name" type="text" placeholder="اكتب اسمك إن رغبت" />
+        <label>وسيلة تواصل - اختياري</label>
+        <input name="contact" type="text" placeholder="رقم هاتف أو تليگرام أو بريد" />
+        <label>الرسالة</label>
+        <textarea name="message" required minlength="3" placeholder="اكتب الرسالة بدون صور مستمسكات أو أرقام شخصية حساسة"></textarea>
+        <p class="notice">لا ترسل صور مستمسكات أو معلومات حساسة. سيظهر رقم متابعة بعد الإرسال.</p>
+        <button class="primary-btn" type="submit">إرسال</button>
+      </form>
+      <div id="suggestionResult"></div>
+    `);
+    $('suggestionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const resultBox = $('suggestionResult');
+      resultBox.innerHTML = '<p class="notice">جاري الإرسال...</p>';
+      try {
+        const res = await sendWebAction('web_suggestion', Object.fromEntries(fd.entries()));
+        if (res && res.ok) {
+          logUsage('suggestion_sent', res.tracking_number || 'sent');
+          resultBox.innerHTML = `<p class="notice">تم الاستلام. رقم المتابعة: <strong>${escapeHtml(res.tracking_number || res.tracking || '')}</strong></p>`;
+          e.currentTarget.reset();
+        } else {
+          resultBox.innerHTML = `<p class="notice">تعذر الإرسال: ${escapeHtml(res && res.message ? res.message : 'خطأ غير معروف')}</p>`;
+        }
+      } catch (err) {
+        resultBox.innerHTML = '<p class="notice">لم يكتمل الاتصال، حاول مرة ثانية.</p>';
+      }
+    });
+  }
+
+  function showTracking() {
+    openModal('متابعة الطلب', `
+      <form id="trackingForm" class="form-grid">
+        <label>رقم المتابعة</label>
+        <input name="tracking" type="text" placeholder="BS-20260701-0001" required />
+        <button class="primary-btn" type="submit">بحث</button>
+      </form>
+      <div id="trackingResult"></div>
+    `);
+    $('trackingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = new FormData(e.currentTarget).get('tracking');
+      const box = $('trackingResult');
+      box.innerHTML = '<p class="notice">جاري البحث...</p>';
+      try {
+        const res = await apiRead('tracking', { tracking: code });
+        if (res && res.ok && res.item) {
+          const it = res.item;
+          box.innerHTML = `<div class="result-card"><h3>${escapeHtml(it.tracking_number || code)}</h3><p>${escapeHtml(joinText([`الحالة: ${it.status || ''}`, `النوع: ${it.category || ''}`, `آخر تحديث: ${it.updated_at || it.created_at || ''}`, `رد الإدارة: ${it.admin_reply || 'لا يوجد رد بعد.'}`]))}</p></div>`;
+        } else {
+          box.innerHTML = `<p class="notice">${escapeHtml(res && res.message ? res.message : 'لم يتم العثور على الرقم')}</p>`;
+        }
+      } catch (_) { box.innerHTML = '<p class="notice">لم يكتمل الاتصال.</p>'; }
+    });
+  }
+
+  function showRating() {
+    openModal('تقييم الخدمة', `
+      <form id="ratingForm" class="form-grid">
+        <label>التقييم</label>
+        <select name="rating"><option value="5">5 - ممتاز</option><option value="4">4 - جيد جداً</option><option value="3">3 - جيد</option><option value="2">2 - مقبول</option><option value="1">1 - يحتاج تحسين</option></select>
+        <label>ملاحظة اختيارية</label>
+        <textarea name="note" placeholder="اكتب ملاحظتك"></textarea>
+        <button class="primary-btn" type="submit">إرسال التقييم</button>
+      </form>
+      <div id="ratingResult"></div>
+    `);
+    $('ratingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const box = $('ratingResult');
+      box.innerHTML = '<p class="notice">جاري الإرسال...</p>';
+      try {
+        const res = await sendWebAction('web_rating', Object.fromEntries(fd.entries()));
+        box.innerHTML = res && res.ok ? '<p class="notice">شكراً لك، تم تسجيل التقييم.</p>' : '<p class="notice">تعذر حفظ التقييم.</p>';
+      } catch (_) { box.innerHTML = '<p class="notice">لم يكتمل الاتصال.</p>'; }
+    });
+  }
+
+  function showAbout() {
+    showCardsModal([
+      { title: 'حول الخدمة', text: `منصة الخدمات الذكية 1922 لتسهيل الوصول إلى المعلومات والخدمات الخاصة بالناخبين.\nالإصدار: ${VERSION}` },
+      { title: 'الخصوصية', text: 'يتم استخدام بيانات تشغيل عامة لأغراض تحسين الخدمة فقط.' },
+      adminDetailsCard()
+    ].filter(Boolean), 'حول الخدمة');
+  }
+
+  function showDashboardStats() {
+    const cards = [
+      { title: 'إحصائيات سريعة', text: `المراكز: ${state.centers.length}
+الخدمات: ${state.transactions.length}
+الإشعارات: ${state.notifications.length}
+آخر تحديث: ${state.loadedAt || 'مباشر'}` }
+    ];
+    showCardsModal(cards, 'الإحصائيات');
+  }
+
+  function showAdminPanel() {
+    const cards = [
+      { title: 'لوحة المدير', text: `إجمالي المراكز: ${state.centers.length}\nالخدمات العامة: ${state.transactions.length}\nالإشعارات: ${state.notifications.length}\nآخر تحديث: ${state.loadedAt || 'مباشر'}` },
+      adminDetailsCard()
+    ].filter(Boolean);
+    showCardsModal(cards, 'لوحة المدير');
+  }
+
+  function adminDetailsCard() {
+    const admin = state.admin || {};
+    const labels = {
+      admin_name: 'اسم المشرف', admin_role: 'الصفة', admin_phone: 'الهاتف',
+      admin_telegram: 'التليگرام', admin_email: 'البريد', admin_note: 'ملاحظة'
+    };
+    const lines = Object.entries(labels)
+      .map(([k, label]) => admin[k] ? `${label}: ${admin[k]}` : '')
+      .filter(Boolean);
+    Object.entries(admin).forEach(([k, v]) => {
+      if (!labels[k] && v) lines.push(`${k}: ${v}`);
+    });
+    return {
+      title: 'معلومات المدير',
+      text: lines.length ? lines.join('\n') : 'لم تتم إضافة معلومات المدير بعد.'
+    };
+  }
+
+  function toggleSeniorMode() {
+    document.body.classList.toggle('senior-mode');
+    const on = document.body.classList.contains('senior-mode');
+    setStatus(on ? 'تم تفعيل وضع كبار السن.' : 'تم إلغاء وضع كبار السن.');
+    logUsage('senior_mode', on ? 'on' : 'off');
+  }
+
+  function showCustom(btn) {
+    if (btn.url) return openExternal(btn.url);
+    const related = state.rows.filter(r => {
+      const key = normalizeText([btn.sheetName, btn.value, btn.key, btn.title].join(' '));
+      const row = normalizeText([r.menu, r.button, r.category, r.question].join(' '));
+      return key && row.includes(key);
+    }).slice(0, 40);
+    if (related.length) {
+      showCardsModal(related.map(r => isAppCenterRow(r) ? centerCard(r) : serviceCard(r)), btn.title);
+    } else {
+      showCardsModal([{ title: btn.dataTitle || btn.title, text: btn.details || 'لا توجد تفاصيل متاحة حالياً.' }], btn.title);
+    }
+  }
+
+
+  function initWebPushUi() {
+    if (!els.webPushBtn) return;
+    const supported = !!(window.firebase && 'Notification' in window && 'serviceWorker' in navigator && cfg.firebaseWebConfig && cfg.firebaseVapidKey);
+    if (!supported) {
+      els.webPushBtn.hidden = true;
+      if (els.webPushNote) els.webPushNote.textContent = 'إشعارات المتصفح غير مدعومة على هذا الجهاز.';
+      return;
+    }
+    els.webPushBtn.hidden = false;
+    if (Notification.permission === 'granted') {
+      els.webPushBtn.textContent = '🔔 إشعارات الموقع مفعّلة';
+      registerWebPushToken(false);
+    } else if (Notification.permission === 'denied') {
+      els.webPushBtn.textContent = '🔕 الإشعارات محظورة';
+      if (els.webPushNote) els.webPushNote.textContent = 'افتح إعدادات المتصفح واسمح بإشعارات الموقع.';
+    } else {
+      els.webPushBtn.textContent = '🔔 تفعيل إشعارات الموقع';
+      if (els.webPushNote) els.webPushNote.textContent = 'فعّلها مرة واحدة حتى تصلك التنبيهات.';
+    }
+  }
+
+  async function registerWebPushToken(showMessages = true) {
+    try {
+      if (!(window.firebase && 'Notification' in window && 'serviceWorker' in navigator)) {
+        if (showMessages) openModal('إشعارات الموقع', '<p class="notice">المتصفح لا يدعم إشعارات الموقع.</p>');
+        return;
+      }
+      const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (permission !== 'granted') {
+        setStatus('لم يتم السماح بإشعارات الموقع.', 'warn');
+        if (els.webPushNote) els.webPushNote.textContent = 'لم يتم تفعيل الإشعارات.';
+        return;
+      }
+      if (showMessages) setStatus('جاري تفعيل إشعارات الموقع...');
+      const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg.firebaseWebConfig);
+      const messaging = firebase.messaging(app);
+      const registration = await navigator.serviceWorker.register('./firebase-messaging-sw.js', { scope: './' });
+      await navigator.serviceWorker.ready;
+      const fcmToken = await messaging.getToken({
+        vapidKey: cfg.firebaseVapidKey,
+        serviceWorkerRegistration: registration
+      });
+      if (!fcmToken) throw new Error('لم يتم الحصول على رمز الإشعارات.');
+      const res = await apiRead('push_register', {
+        fcm_token: fcmToken,
+        install_id: installId(),
+        appVersion: VERSION,
+        deviceInfo: navigator.userAgent.slice(0, 900),
+        source: 'GitHub Web Push'
+      });
+      if (res && res.ok !== false) {
+        localStorage.setItem('basra_1922_web_push_enabled', 'true');
+        els.webPushBtn.textContent = '🔔 إشعارات الموقع مفعّلة';
+        if (els.webPushNote) els.webPushNote.textContent = 'تم تفعيل التنبيهات لهذا المتصفح.';
+        if (showMessages) openModal('إشعارات الموقع', '<p class="notice">تم تفعيل إشعارات الموقع بنجاح.</p>');
+        logUsage('web_push_registered');
+      } else {
+        throw new Error((res && res.message) || 'تعذر تسجيل المتصفح.');
+      }
+      try {
+        messaging.onMessage((payload) => {
+          const title = (payload.notification && payload.notification.title) || (payload.data && payload.data.title) || 'الخدمات الذكية 1922';
+          const body = (payload.notification && payload.notification.body) || (payload.data && (payload.data.body || payload.data.message)) || 'لديك إشعار جديد';
+          setStatus('وصل إشعار جديد: ' + title);
+          if (registration && registration.showNotification) registration.showNotification(title, { body, dir: 'rtl' });
+        });
+      } catch (_) {}
+    } catch (err) {
+      console.error(err);
+      setStatus('تعذر تفعيل إشعارات الموقع.', 'danger');
+      if (els.webPushNote) els.webPushNote.textContent = 'لم يتم تفعيل الإشعارات حالياً. جرّب لاحقاً من Chrome أو Edge.';
+      if (showMessages) openModal('إشعارات الموقع', `<p class="notice">لم يتم تفعيل الإشعارات حالياً. جرّب لاحقاً.</p>`);
+    }
+  }
+
+  async function shareSite() {
+    logUsage('share_site');
+    const data = { title: document.title, text: 'رابط الخدمات الذكية 1922', url: location.href };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch (_) {}
+    }
+    try { await navigator.clipboard.writeText(location.href); setStatus('تم نسخ رابط الموقع.'); }
+    catch (_) { openModal('مشاركة الموقع', `<p class="notice">انسخ الرابط: ${escapeHtml(location.href)}</p>`); }
+  }
+
+  function renderCards(cards, title) {
+    els.resultsTitle.textContent = title || 'النتائج';
+    els.results.innerHTML = '';
+    if (!cards || !cards.length) {
+      els.results.innerHTML = '<div class="empty">لا توجد بيانات حالياً.</div>';
+      return;
+    }
+    cards.forEach(card => {
+      const div = document.createElement('article');
+      div.className = 'result-card';
+      const badges = (card.badges || []).filter(Boolean).map(b => `<span class="badge">${escapeHtml(b)}</span>`).join('');
+      const actions = (card.actions || []).filter(Boolean).map(a => `<a class="${escapeHtml(a.cls || '')}" href="${escapeAttr(a.href)}" target="_blank" rel="noopener">${escapeHtml(a.label)}</a>`).join('');
+      div.innerHTML = `<h3>${escapeHtml(card.title || 'بدون عنوان')}</h3>${badges ? `<div class="badges">${badges}</div>` : ''}<p>${escapeHtml(card.text || 'لا توجد تفاصيل.')}</p>${actions ? `<div class="card-actions">${actions}</div>` : ''}`;
+      els.results.appendChild(div);
+    });
+  }
+
+  function openModal(title, html) {
+    els.modalTitle.textContent = title;
+    els.modalBody.innerHTML = html;
+    els.modal.hidden = false;
+    const panel = els.modal.querySelector('.modal-panel');
+    if (panel) panel.scrollTop = 0;
+  }
+  function closeModal() { els.modal.hidden = true; els.modalBody.innerHTML = ''; state.currentModal = ''; }
+  // v81: expose safe helpers for older browser/event compatibility
+  window.closeModal = closeModal;
+  window.showHome = showHome;
+  function openExternal(url) { logUsage('open_link', url); window.open(url, '_blank', 'noopener'); }
+
+  function setStatus(text, kind = '') {
+    els.statusLine.textContent = text;
+    els.statusLine.className = `status-line ${kind}`.trim();
+  }
+
+  function mapUrl(r) {
+    if (r.map_url) return r.map_url;
+    if (typeof r.lat === 'number' && typeof r.lng === 'number') return `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`;
+    return '';
+  }
+
+  function isAppCenterRow(r) {
+    const hasArea = String(r && r.area || '').trim() !== '';
+    const title = normalizeText(r && r.question || '');
+    const menu = normalizeText([r && r.menu, r && r.button].join(' '));
+    const hasMarker = !!first(r && r.center_no, '', r && r.map_url, (typeof (r && r.lat) === 'number' && typeof (r && r.lng) === 'number') ? 'gps' : '', title.includes('مركز') ? 'title' : '', menu.includes('مركز') ? 'menu' : '');
+    return hasArea && hasMarker;
+  }
+
+  function isCenterRow(r) {
+    return isAppCenterRow(r);
+  }
+
+  function isNotificationRow(r) {
+    const m = normalizeText([r.menu, r.button, r.category].join(' '));
+    return m.includes('اشعار') || m.includes('تنبيه') || m.includes('خبر');
+  }
+
+  function isTransactionRow(r) {
+    const m = normalizeText([r.menu, r.button, r.category].join(' '));
+    return m.includes('دليل') || m.includes('معامل') || m.includes('خدمه معاملات');
+  }
+
+  function isConfigRow(r) {
+    const m = normalizeText([r.menu, r.button, r.category, r.question].join(' '));
+    return m.includes('اعداد') || m.includes('config') || m.includes('setting');
+  }
+
+  function isHolidayRow(r) {
+    const m = normalizeText([r.menu, r.button, r.category, r.question].join(' '));
+    return m.includes('عطل') || m.includes('عطله') || m.includes('holiday');
+  }
+
+  function useSheetButtons() {
+    return !isFalse((state.config || {}).buttons_enabled || 'TRUE');
+  }
+
+  function defaultServiceCards() {
+    return [
+      { title: 'فقدان بطاقة الناخب', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'تصحيح البيانات', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'نقل مركز التسجيل', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'تحديث البيانات', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'البطاقة البايومترية', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'حذف المتوفى', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'الولادات الجديدة', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' },
+      { title: 'تغيير محل السكن', badges: ['خدمة'], text: 'لم تتم إضافة معلومات لهذه الخدمة بعد.' }
+    ];
+  }
+
+  function isMaintenanceMode(data) {
+    data = data || {};
+    const cfg = data.config || {};
+    const enabledValue = first(data.app_enabled, data.enabled, data.app_status, cfg.app_enabled, cfg.enabled, cfg.app_status, 'TRUE');
+    const maintenanceValue = first(data.maintenance, data.app_disabled, data.disabled, data.stop_app, cfg.maintenance, cfg.app_disabled, cfg.disabled, cfg.stop_app, 'FALSE');
+    return isFalse(enabledValue) || isTrue(maintenanceValue) || data.maintenance === true || data.app_disabled === true || cfg.maintenance === true || cfg.app_disabled === true;
+  }
+
+  function isActive(v) { return !isFalse(v || 'true'); }
+
+  function isTrue(v) { return ['true', '1', 'yes', 'on', 'enabled', 'enable', 'نعم', 'تشغيل', 'يعمل', 'فعال'].includes(normalizeText(v)); }
+  function computeWorkStatus(start, end, daysText) {
+    const now = new Date();
+    const day = now.getDay(); // 0 Sunday
+    const n = normalizeText(daysText || '');
+    let workDay = true;
+    if (n.includes('الاحد') && n.includes('الخميس')) workDay = day >= 0 && day <= 4;
+    if (n.includes('السبت') && n.includes('الخميس')) workDay = day === 6 || (day >= 0 && day <= 4);
+    const toMin = (t) => { const m=String(t||'').match(/(\d{1,2})[:.](\d{2})/); return m ? Number(m[1])*60+Number(m[2]) : 0; };
+    const cur = now.getHours()*60 + now.getMinutes();
+    const s = toMin(start), e = toMin(end);
+    if (!workDay) return { status: 'مغلق', details: 'خارج أيام الدوام الرسمي' };
+    if (cur >= s && cur < e) return { status: 'مفتوح', details: `الدوام مستمر إلى ${formatClock(end)}` };
+    return { status: 'مغلق', details: `الدوام من ${formatClock(start)} إلى ${formatClock(end)}` };
+  }
+  function formatClock(t) {
+    const m=String(t||'').match(/(\d{1,2})[:.](\d{2})/);
+    if(!m) return t || '';
+    let h=Number(m[1]), min=m[2];
+    const am=h<12; let hh=h%12; if(hh===0) hh=12;
+    return `${hh}:${min} ${am?'ص':'م'}`;
+  }
+  function isFalse(v) { return ['false', '0', 'no', 'off', 'disabled', 'disable', 'لا', 'كلا', 'ايقاف', 'إيقاف', 'متوقف', 'مغلق', 'hide', 'hidden', 'مخفي', 'اخفاء', 'إخفاء', 'flase', 'falae', 'fales', 'fasle'].includes(normalizeText(v)); }
+  function looksLike(value, needle) { return normalizeText(value).includes(normalizeText(needle)); }
+  function sanitizeUiText(v) {
+    return String(v || '')
+      .replace(/najim1988/gi, '')
+      .replace(/najim/gi, '')
+      .replace(/نجم/g, '')
+      .replace(/H\s*A/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+  function normalizeText(v) { return String(v || '').trim().toLowerCase().replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ًٌٍَُِّْـ]/g, ''); }
+  function get(obj, names) { for (const n of names) { if (obj && obj[n] !== undefined && obj[n] !== null && String(obj[n]).trim() !== '') return String(obj[n]).trim(); } return ''; }
+  function first(...values) { return values.find(v => v !== undefined && v !== null && String(v).trim() !== '') || ''; }
+  function toNumber(v) { const n = Number(String(v || '').replace(',', '.')); return Number.isFinite(n) ? n : null; }
+  function inferMenu(name) { const n = normalizeText(name); if (n.includes('center') || n.includes('مركز')) return 'مراكز التسجيل'; if (n.includes('faq') || n.includes('سؤال')) return 'أسئلة شائعة'; if (n.includes('notification') || n.includes('اشعار') || n.includes('تنبيه')) return 'الإشعارات'; if (n.includes('transaction') || n.includes('معامل') || n.includes('خدمه')) return 'دليل المعاملات'; return name || ''; }
+  function joinText(parts) { return parts.filter(p => p !== undefined && p !== null && String(p).trim() !== '').join('\n'); }
+  function distanceKm(lat1, lon1, lat2, lon2) { const R = 6371; const dLat = rad(lat2 - lat1); const dLon = rad(lon2 - lon1); const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); }
+  function rad(deg) { return deg * Math.PI / 180; }
+  function escapeHtml(s) { return String(s ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c])); }
+  function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+})();
+
+  </script>
+</body>
+</html>
